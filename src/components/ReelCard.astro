@@ -1,0 +1,62 @@
+---
+import { Image, getImage } from 'astro:assets';
+
+// Tarjeta de reel reutilizable:
+// - Si `video` viene definido, toda la tarjeta es un link a Instagram, pero el
+//   boton central de play intercepta el clic (preventDefault + stopPropagation)
+//   y reproduce el video ahi mismo, sin controles nativos del navegador (nada
+//   de barra de progreso/pausa: si quiere volver a verlo, espera a que termine).
+// - Si no hay `video` todavia, funciona como antes: miniatura + boton de play
+//   que redirige directo al reel en Instagram.
+export interface Props {
+  url: string;
+  image: ImageMetadata;
+  alt: string;
+  video?: string;
+}
+const { url, image, alt, video } = Astro.props;
+const poster = video ? (await getImage({ src: image, width: 480 })).src : null;
+---
+
+{video ? (
+  <a class="reel-card reel-card--video reveal" href={url} target="_blank" rel="noopener" aria-label="Reproducir reel">
+    <video class="reel-video" poster={poster} preload="none" playsinline>
+      <source src={video} type="video/mp4" />
+      Tu navegador no soporta video HTML5.
+    </video>
+    <button type="button" class="reel-play-btn" aria-label="Reproducir video">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+    </button>
+  </a>
+) : (
+  <a class="reel-card reveal" href={url} target="_blank" rel="noopener" aria-label="Ver este reel en Instagram">
+    <Image src={image} alt={alt} width={480} quality={90} />
+    <div class="reel-overlay">
+      <span class="reel-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+      </span>
+    </div>
+    <span class="reel-cta">Ver en Instagram &#8599;</span>
+  </a>
+)}
+
+{video && (
+  <script>
+    // Boton propio -> reproduce el <video> nativo (sin controles) y se oculta.
+    // preventDefault + stopPropagation evita que el clic navegue a Instagram,
+    // ya que toda la tarjeta es un <a>.
+    document.querySelectorAll('.reel-card--video').forEach((card) => {
+      const video = card.querySelector('video');
+      const btn = card.querySelector('.reel-play-btn');
+      if (!video || !btn) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        video.play();
+        card.classList.add('is-playing');
+      });
+      video.addEventListener('play', () => card.classList.add('is-playing'));
+      video.addEventListener('ended', () => card.classList.remove('is-playing'));
+    });
+  </script>
+)}

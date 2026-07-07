@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyTeaser from '../../components/CaseStudyTeaser.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import { caseStudies } from '../../data/caseStudies.js';
+
+const images = import.meta.glob('../../assets/images/{portfolio,reels}/*.{jpg,jpeg,png}', { eager: true });
+const getImg = (file) => images[`../../assets/images/${file}`]?.default;
+
+// Casos de éxito con narrativa (cobertura de evento, taller, etc.) — se muestran
+// arriba con su teaser de siempre. showTeaser === false los excluye (colecciones
+// nuevas que no tienen ese formato de mosaico + texto).
+const teaserCases = caseStudies.filter((cs) => cs.showTeaser !== false);
+
+// Colecciones sin narrativa de evento (flyers, video) — una sola card por
+// proyecto, que al hacer clic lleva a la página de detalle con TODAS las
+// piezas sin recortar.
+const collections = caseStudies.filter((cs) => cs.layout === 'flyers' || cs.layout === 'video');
+const categoryLabels = { flyers: 'Flyers', video: 'Video' };
+---
+<BaseLayout
+  title="Portafolio — GICADI Creative"
+  description="Explora proyectos de eventos, formación y diseño gráfico realizados por GICADI Creative."
+  current="portfolio"
+>
+  <div class="page-hero wrap">
+    <p class="eyebrow">Portafolio</p>
+    <h1>Proyectos que hemos llevado al siguiente nivel.</h1>
+    <p class="lead">Una muestra de eventos, talleres y piezas gráficas.</p>
+  </div>
+
+  {teaserCases.map((cs) => <CaseStudyTeaser caseStudy={cs} />)}
+
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow">Colecciones</p>
+      <h2 style="font-size:26px;margin-bottom:24px;">Diseño gráfico y video por proyecto</h2>
+
+      <div class="listing-grid" id="listingGrid">
+        {collections.map((cs) => (
+          <ListingCard
+            image={getImg(cs.cover.file)}
+            alt={cs.cover.alt}
+            category={cs.layout}
+            categoryLabel={categoryLabels[cs.layout]}
+            title={cs.name}
+            desc={cs.tagline}
+            href={`/portafolio/${cs.slug}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>¿Tu proyecto podría estar aquí?</h2>
+        <p>Hablemos de cómo darle a tu marca o evento ese mismo nivel de cuidado.</p>
+        <div class="hero-ctas"><a href="/contacto" class="btn btn-primary">Iniciar mi proyecto</a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

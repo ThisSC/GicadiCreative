@@ -1,0 +1,1 @@
+import"./hoisted.BAisSdHe.js";document.querySelectorAll("#faqAccordion .faq-item").forEach(e=>{e.querySelector(".faq-q")?.addEventListener("click",()=>{const c=e.classList.contains("open");document.querySelectorAll("#faqAccordion .faq-item").forEach(o=>o.classList.remove("open")),c||e.classList.add("open")})});

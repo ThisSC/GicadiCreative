@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = [
+  { icon: `<path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/>`, title: 'Diseño Gráfico & Publicidad', desc: 'Flyers, pendones, piezas para redes y campañas publicitarias diseñadas para detener el scroll y comunicar al instante.' },
+  { icon: `<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/>`, title: 'Social Media Strategy', desc: 'Calendario de contenido, copywriting y dirección visual para que tus redes crezcan con intención, no al azar.' },
+  { icon: `<path d="M4 16l5-6 4 4 4-7 3 9"/><path d="M3 20h18"/>`, title: 'Visual Storytelling', desc: 'Fotografía, video y cobertura "behind the scenes" que muestra el lado humano y real de tu marca o evento.' },
+  { icon: `<path d="M12 2l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5z"/>`, title: 'Event Planning', desc: 'Planificación integral de aperturas, lanzamientos y eventos corporativos: logística, ambientación y producción.' },
+  { icon: `<path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9 9h6M9 13h6M9 17h3"/>`, title: 'Formación en Marketing Digital', desc: 'Cursos y talleres presenciales para emprendedores y equipos que quieren dominar el marketing digital por su cuenta.' },
+  { icon: `<path d="M6 6l14 12M6 18L20 6"/><circle cx="5" cy="6" r="2.3"/><circle cx="5" cy="18" r="2.3"/><path d="M20 6l-4 4"/>`, title: 'Edición de Reels', desc: 'Cortes, ritmo y montaje para contenido de formato corto, producidos con CapCut Pro para que cada pieza detenga el scroll.' }
+];
+
+const steps = [
+  { order: '01', title: 'Diagnóstico', desc: 'Conversamos sobre tu marca, tu evento y tus objetivos reales.' },
+  { order: '02', title: 'Propuesta creativa', desc: 'Diseñamos un concepto visual y un plan de acción a tu medida.' },
+  { order: '03', title: 'Producción', desc: 'Ejecutamos cada pieza, contenido o detalle del evento.' },
+  { order: '04', title: 'Lanzamiento & seguimiento', desc: 'Entregamos, medimos resultados y ajustamos contigo.' }
+];
+
+const faqs = [
+  { q: '¿Con cuánta anticipación debo reservar para un evento?', a: 'Recomendamos al menos 3-4 semanas de anticipación para eventos medianos y grandes, y 1-2 semanas para activaciones más sencillas.' },
+  { q: '¿Trabajan fuera de Machiques de Perijá?', a: 'Sí. Diseño y estrategia se trabajan 100% en remoto para todo Venezuela; la organización de eventos presenciales se coordina según la ubicación.' },
+  { q: '¿Qué incluye un paquete de Social Media Strategy?', a: 'Calendario de contenido, diseño de piezas, copywriting y reporte mensual de resultados. El número de piezas se ajusta según tu plan.' },
+  { q: '¿Cómo es el proceso de pago?', a: 'Trabajamos con un abono inicial para reservar el proyecto y el resto contra entrega o en cuotas, según el tipo de servicio.' },
+  { q: '¿Puedo contratar solo el evento o solo el diseño?', a: 'Claro. Cada servicio puede contratarse por separado, aunque la mayoría de nuestros clientes prefiere combinarlos para mantener una sola identidad.' }
+];
+---
+<BaseLayout
+  title="Servicios — GICADI Creative"
+  description="Diseño gráfico, social media, visual storytelling, event planning y formación en marketing digital."
+  current="services"
+>
+  <div class="page-hero wrap">
+    <p class="eyebrow">Nuestros servicios</p>
+    <h1>Todo lo que tu marca necesita, en un solo lugar.</h1>
+    <p class="lead">Seis frentes de trabajo pensados para que tu identidad, tus redes y tus eventos hablen el mismo idioma.</p>
+  </div>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="svc-grid">
+        {services.map((s) => (
+          <div class="svc-card">
+            <div class="svc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#A685FA" stroke-width="1.7" set:html={s.icon}></svg>
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Proceso</p>
+        <h2>Cómo trabajamos</h2>
+      </div>
+      <div class="steps">
+        {steps.map((s) => (
+          <div class="step"><p class="order">{s.order}</p><h4>{s.title}</h4><p>{s.desc}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Lo que más nos preguntan</h2>
+      </div>
+      <div class="faq" id="faqAccordion">
+        {faqs.map((f, i) => (
+          <div class={`faq-item ${i === 0 ? 'open' : ''}`}>
+            <button class="faq-q">{f.q}<span class="plus">+</span></button>
+            <div class="faq-a"><p>{f.a}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>¿Listo para empezar tu proyecto?</h2>
+        <p>Cuéntanos qué servicio necesitas y armamos una propuesta a tu medida.</p>
+        <div class="hero-ctas"><a href="/contacto" class="btn btn-primary">Solicitar propuesta</a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('#faqAccordion .faq-item').forEach((item) => {
+    item.querySelector('.faq-q')?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('#faqAccordion .faq-item').forEach((i) => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { caseStudies } from '../../data/caseStudies.js';
+import ReelCard from '../../components/ReelCard.astro';
+
+export function getStaticPaths() {
+  return caseStudies.map((cs) => ({
+    params: { slug: cs.slug },
+    props: { caseStudy: cs }
+  }));
+}
+
+const { caseStudy } = Astro.props;
+const images = import.meta.glob('../../assets/images/{portfolio,reels}/*.{jpg,jpeg,png}', { eager: true });
+const getImg = (file: string) => images[`../../assets/images/${file}`]?.default;
+---
+<BaseLayout
+  title={`${caseStudy.name} — Caso de éxito | GICADI Creative`}
+  description={caseStudy.tagline}
+  current="portfolio"
+>
+  <div class="page-hero wrap">
+    <a href="/portafolio" class="back-link">← Volver al portafolio</a>
+    <p class="eyebrow">Caso de éxito</p>
+    <h1>{caseStudy.name}</h1>
+    <p class="lead">{caseStudy.tagline}</p>
+    <div class="project-meta">
+      {caseStudy.metaTags.map((tag: string) => <span>{tag}</span>)}
+    </div>
+  </div>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class={caseStudy.layout === 'flyers' || caseStudy.layout === 'video' ? 'project-cover is-poster reveal' : 'project-cover reveal'}>
+        <Image src={getImg(caseStudy.cover.file)} alt={caseStudy.cover.alt} quality={90} />
+      </div>
+
+      <div class="project-stats">
+        {caseStudy.stats.map((s: any) => (
+          <div class="project-stat reveal"><strong>{s.value}</strong><span>{s.label}</span></div>
+        ))}
+      </div>
+
+      <div class="project-body reveal">
+        <h2 style="font-size:24px;margin-bottom:16px;">El reto</h2>
+        <p>{caseStudy.challenge}</p>
+        <h2 style="font-size:24px;margin:28px 0 16px;">Lo que hicimos</h2>
+        {caseStudy.whatWeDid.map((para: string) => <p>{para}</p>)}
+      </div>
+
+      {caseStudy.layout === 'flyers' ? (
+        <div class="flyer-gallery">
+          {caseStudy.gallery.map((img: any) => (
+            <Image class="reveal" src={getImg(img.file)} alt={img.alt} loading="lazy" width={900} quality={90} />
+          ))}
+        </div>
+      ) : caseStudy.layout === 'video' ? (
+        <div class="reels-grid" style="margin:40px 0;">
+          {caseStudy.gallery.map((item: any) => (
+            <ReelCard url={item.url} image={getImg(item.file)} alt={item.alt} video={item.video} />
+          ))}
+        </div>
+      ) : (
+        <div class="project-gallery">
+          {caseStudy.gallery.map((img: any) => (
+            <Image class="reveal" src={getImg(img.file)} alt={img.alt} loading="lazy" width={850} quality={90} />
+          ))}
+        </div>
+      )}
+
+      {caseStudy.reels && caseStudy.reels.length > 0 && (
+        <div style="margin-top:56px;">
+          <h2 style="font-size:24px;margin-bottom:20px;">Reels de este proyecto</h2>
+          <div class="reels-grid">
+            {caseStudy.reels.map((r: any) => (
+              <ReelCard url={r.url} image={getImg(r.file)} alt={r.alt} video={r.video} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="cta-band">
+        <h2>{caseStudy.ctaHeading}</h2>
+        <p>{caseStudy.ctaText}</p>
+        <div class="hero-ctas"><a href="/contacto" class="btn btn-primary">Iniciar mi proyecto</a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

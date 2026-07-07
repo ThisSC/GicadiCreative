@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import logoWordmark from '../assets/images/logo-wordmark.png';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <Image src={logoWordmark} alt="GICADI Creative" style="height:28px;width:auto;" />
+          <span style="font-family:'Unbounded',sans-serif;font-weight:500;font-size:14px;color:var(--ink-muted);letter-spacing:.04em;">CREATIVE</span>
+        </div>
+        <p>Diseño, marketing y producción de eventos en Machiques de Perijá, Zulia, Venezuela.</p>
+      </div>
+      <div>
+        <h5>Enlaces</h5>
+        <a href="/">Inicio</a>
+        <a href="/acerca-de">Acerca de</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/portafolio">Portafolio</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <p>Machiques de Perijá, Zulia</p>
+        <a href="https://wa.me/584221762471" target="_blank" rel="noopener">0422-1762471</a>
+        <a href="mailto:gicadicreative@gmail.com">gicadicreative@gmail.com</a>
+      </div>
+      <div>
+        <h5>Síguenos</h5>
+        <a href="https://www.instagram.com/gicadicreative/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {year} GICADI Creative. Todos los derechos reservados.</p>
+      <p>Machiques de Perijá, Zulia, Venezuela</p>
+    </div>
+  </div>
+</footer>

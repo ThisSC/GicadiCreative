@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import logoIcon from '../assets/images/logo-icon.png';
+
+export interface Props {
+  current: 'home' | 'about' | 'services' | 'portfolio' | 'contact';
+}
+const { current } = Astro.props;
+
+const links = [
+  { href: '/', key: 'home', label: 'Inicio' },
+  { href: '/acerca-de', key: 'about', label: 'Acerca de' },
+  { href: '/servicios', key: 'services', label: 'Servicios' },
+  { href: '/portafolio', key: 'portfolio', label: 'Portafolio' },
+  { href: '/contacto', key: 'contact', label: 'Contacto' }
+];
+---
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a href="/" class="logo" aria-label="GICADI Creative — Inicio">
+      <Image class="logo-mark" src={logoIcon} alt="" width={34} height={34} />
+      GICADI <span>Creative</span>
+    </a>
+    <nav class="primary" aria-label="Navegación principal">
+      {links.map((l) => (
+        <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="nav-actions">
+      <a href="/contacto" class="btn btn-primary">Hablemos</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navegación móvil">
+    {links.map((l) => (
+      <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger?.addEventListener('click', () => {
+    const open = mobileMenu?.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

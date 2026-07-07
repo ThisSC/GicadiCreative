@@ -1,0 +1,14 @@
+---
+import ReelCard from './ReelCard.astro';
+
+// Grilla de reels para la home. Cada item puede tener o no `video`; ReelCard
+// decide solo si reproduce inline o redirige a Instagram.
+export interface Props {
+  reels: { url: string; image: ImageMetadata; alt: string; video?: string }[];
+}
+const { reels } = Astro.props;
+---
+
+<div class="reels-grid">
+  {reels.map((r) => <ReelCard url={r.url} image={r.image} alt={r.alt} video={r.video} />)}
+</div>

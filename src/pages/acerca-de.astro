@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import founderAbout from '../assets/images/founder-about.jpg';
+---
+<BaseLayout
+  title="Acerca de — GICADI Creative"
+  description="Conoce la historia, la misión y lo que hace diferente a GICADI Creative, estudio creativo en el Zulia."
+  current="about"
+>
+  <div class="page-hero wrap">
+    <p class="eyebrow">Acerca de GICADI Creative</p>
+    <h1>Diseño con estrategia, eventos con identidad.</h1>
+    <p class="lead">Conoce quiénes somos, por qué hacemos lo que hacemos y qué nos hace distintos en el Zulia.</p>
+  </div>
+
+  <section class="tight">
+    <div class="wrap about-portrait">
+      <Image src={founderAbout} alt="Fundadora de GICADI Creative" loading="lazy" width={900} />
+      <div>
+        <p class="eyebrow">Detrás de la marca</p>
+        <h2>La persona detrás de cada proyecto</h2>
+        <p>Cada pieza que sale de GICADI Creative pasa por las mismas manos que la conceptualizan, la diseñan y la acompañan hasta el evento final — esa cercanía es, precisamente, lo que hace la diferencia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap story-grid">
+      <div class="col">
+        <h2>Nuestra historia</h2>
+        <p>GICADI Creative comenzó en Machiques de Perijá, estado Zulia, como un estudio pequeño enfocado en diseño gráfico para negocios locales. Con el tiempo, los clientes empezaron a pedirnos algo más: no solo flyers bonitos, sino una identidad completa — y no solo redes sociales, sino eventos enteros bien ejecutados.</p>
+        <p>Hoy somos un equipo creativo que diseña, planifica y produce: desde campañas gráficas para marcas locales hasta la apertura completa de un negocio, pasando por talleres de formación en marketing digital para quienes quieren aprender a hacerlo ellos mismos.</p>
+      </div>
+      <div class="col">
+        <h2>Nuestra misión</h2>
+        <p>Elevar marcas y eventos del Zulia (y más allá) al siguiente nivel, a través de diseño con propósito, storytelling visual auténtico y una ejecución impecable de cada detalle, grande o pequeño.</p>
+        <h2 style="margin-top:30px;">Qué nos hace diferentes</h2>
+        <div class="diff-list">
+          <div class="diff-item"><span class="dot"></span><p><strong>Todo bajo un mismo equipo</strong>Diseño, redes y eventos sin perder coherencia entre proveedores.</p></div>
+          <div class="diff-item"><span class="dot"></span><p><strong>Visual storytelling propio</strong>No usamos plantillas genéricas: cada pieza nace del cliente real.</p></div>
+          <div class="diff-item"><span class="dot"></span><p><strong>Formamos, no solo ejecutamos</strong>Compartimos lo que sabemos a través de cursos y talleres.</p></div>
+          <div class="diff-item"><span class="dot"></span><p><strong>Cercanía local</strong>Conocemos el mercado del Zulia y trabajamos codo a codo contigo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Conversemos sobre tu marca</h2>
+        <p>Sin compromisos. Cuéntanos en qué etapa estás y te decimos cómo podemos ayudarte.</p>
+        <div class="hero-ctas">
+          <a href="/contacto" class="btn btn-primary">Escríbenos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

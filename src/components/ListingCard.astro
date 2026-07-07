@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+
+export interface Props {
+  image: any;
+  alt: string;
+  category: string;
+  title: string;
+  desc: string;
+  href?: string;
+  categoryLabel: string;
+}
+const { image, alt, category, title, desc, href, categoryLabel } = Astro.props;
+const Tag = href ? 'a' : 'article';
+const isRemote = typeof image === 'string';
+const isPoster = category === 'flyers' || category === 'video';
+---
+
+<Tag class="listing-card reveal" data-category={category} href={href}>
+  <div class={isPoster ? 'listing-img is-poster' : 'listing-img'}>
+    {isRemote
+      ? <img src={image} alt={alt} loading="lazy" />
+      : <Image src={image} alt={alt} width={600} loading="lazy" />}
+  </div>
+  <div class="listing-body">
+    <p class="listing-cat">{categoryLabel}</p>
+    <h3>{title}</h3>
+    <p>{desc}</p>
+    {href && <span class="listing-more">Ver caso completo →</span>}
+  </div>
+</Tag>

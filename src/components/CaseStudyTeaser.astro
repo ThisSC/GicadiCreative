@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+
+export interface Props {
+  caseStudy: any;
+}
+const { caseStudy } = Astro.props;
+const images = import.meta.glob('../assets/images/portfolio/*.{jpg,jpeg,png}', { eager: true });
+const getImg = (file: string) => images[`../assets/images/${file}`]?.default;
+---
+
+<section class="tight">
+  <div class="wrap case-study">
+    <div class="reveal">
+      <p class="eyebrow">Caso de éxito</p>
+      <h2>{caseStudy.name}</h2>
+      {caseStudy.teaser.paragraphs.map((para: string) => <p>{para}</p>)}
+      <div class="hero-ctas">
+        <a href={`/portafolio/${caseStudy.slug}`} class="btn btn-primary">Ver caso completo</a>
+        {caseStudy.teaser.ctaSecondary && (
+          <a href="/contacto" class="btn btn-ghost">{caseStudy.teaser.ctaSecondary}</a>
+        )}
+      </div>
+    </div>
+    <div class={caseStudy.teaser.layoutVariant === 'landscape' ? 'case-gallery landscape' : 'case-gallery'}>
+      {caseStudy.teaser.gallery.map((img: any) => (
+        <Image class="reveal" src={getImg(img.file)} alt={img.alt} loading="lazy" />
+      ))}
+    </div>
+  </div>
+</section>

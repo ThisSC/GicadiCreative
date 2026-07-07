@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramReels from '../components/InstagramReels.astro';
+import { Image } from 'astro:assets';
+import founderHero from '../assets/images/founder-hero.jpg';
+import founderAbout from '../assets/images/portfolio/newera-02.jpg';
+import reelVacaciones from '../assets/images/reels/reel-formate-vacaciones.jpg';
+import reelElite from '../assets/images/reels/reel-elite-academia.jpg';
+import reelCurso from '../assets/images/reels/reel-curso-marketing.jpg';
+
+const reels = [
+  { url: 'https://www.instagram.com/p/DZC_S-NxkGA/', image: reelVacaciones, alt: 'Reel "Fórmate en vacaciones" para Elite Academia', video: '/videos/reel-formate-vacaciones.mp4' },
+  { url: 'https://www.instagram.com/p/DVuP9Q-kdpQ/', image: reelElite, alt: 'Reel de presentación de Elite Academia', video: '/videos/reel-elite-academia.mp4' },
+  { url: 'https://www.instagram.com/p/DaLeHHWg0pS/', image: reelCurso, alt: 'Reel de convocatoria al curso de Marketing Digital', video: '/videos/reel-curso-marketing.mp4' }
+];
+
+const services = [
+  { icon: `<path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/>`, title: 'Diseño & Publicidad', desc: 'Flyers, piezas digitales y campañas listas para redes.', tag: 'Diseño gráfico' },
+  { icon: `<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/>`, title: 'Social Media Strategy', desc: 'Calendario, contenido y crecimiento orgánico con propósito.', tag: 'Redes sociales' },
+  { icon: `<path d="M4 16l5-6 4 4 4-7 3 9"/><path d="M3 20h18"/>`, title: 'Visual Storytelling', desc: 'Fotografía y video conceptual que cuenta la historia de tu marca.', tag: 'Contenido' },
+  { icon: `<path d="M12 2l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5z"/>`, title: 'Event Planning', desc: 'Organización integral: aperturas, lanzamientos y eventos corporativos.', tag: 'Eventos' },
+  { icon: `<path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9 9h6M9 13h6M9 17h3"/>`, title: 'Formación en Marketing', desc: 'Cursos y talleres prácticos de marketing digital y creatividad.', tag: 'Academia' },
+  { icon: `<path d="M6 6l14 12M6 18L20 6"/><circle cx="5" cy="6" r="2.3"/><circle cx="5" cy="18" r="2.3"/><path d="M20 6l-4 4"/>`, title: 'Edición de Reels', desc: 'Montaje de video de formato corto con CapCut Pro, listo para redes.', tag: 'Video' }
+];
+
+const testimonials = [
+  { quote: 'Nuestra apertura quedó mejor de lo que imaginamos. Cada pieza, desde la invitación hasta la cobertura del evento, tenía la misma identidad.', avatar: 'TK', name: 'Equipo Techno King', role: 'Apertura de marca' },
+  { quote: 'La ambientación del local y la cobertura del corte de cinta le dieron a nuestra apertura la seriedad que buscábamos desde el primer día.', avatar: 'ES', name: 'ECO Soluciones', role: 'Apertura de local' },
+  { quote: 'El curso de Marketing Digital cambió la forma en que planificamos contenido. Profesional y muy práctico.', avatar: 'EA', name: 'Elite Academia', role: 'Formación en marketing' }
+];
+---
+<BaseLayout
+  title="GICADI Creative — Diseño, Marketing y Eventos en Zulia, Venezuela"
+  description="GICADI Creative: estudio de diseño gráfico, publicidad, social media y organización de eventos en Machiques de Perijá, Zulia. Elevamos tu marca al siguiente nivel."
+  current="home"
+>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Diseño · Marketing · Publicidad · Eventos</p>
+        <h1>Elevamos tu marca y tu evento <em>al siguiente nivel.</em></h1>
+        <p class="lead">Estudio creativo en Machiques de Perijá, Zulia. Combinamos diseño gráfico, estrategia de redes y producción de eventos en un solo equipo, para que tu marca se vea — y se sienta — imposible de ignorar.</p>
+        <div class="hero-ctas">
+          <a href="/contacto" class="btn btn-primary">Agenda una asesoría</a>
+          <a href="/portafolio" class="btn btn-ghost">Ver portafolio</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="hero-photo-glow" aria-hidden="true"></div>
+        <div class="hero-photo-frame">
+          <Image src={founderHero} alt="Fundadora de GICADI Creative posando en un espacio moderno, vestida de blazer negro" loading="eager" fetchpriority="high" widths={[600, 1200]} sizes="(max-width: 980px) 300px, 400px" />
+        </div>
+        <div class="hero-badge badge-top" aria-hidden="true">
+          <span class="badge-icon">✦</span>
+          <div><strong>5</strong><small>áreas de servicio</small></div>
+        </div>
+        <div class="hero-badge badge-bottom" aria-hidden="true">
+          <span class="badge-dot"></span>
+          Machiques de Perijá, Zulia
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="wrap">
+      <p class="lbl">Marcas y eventos que hemos llevado al siguiente nivel</p>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>ELITE ACADEMIA</span><span>AVORA BEAUTY</span><span>TECHNO KING</span><span>GADEMA</span><span>CASA HEFZIBÁ</span><span>MONTE HOREB</span>
+          <span>ELITE ACADEMIA</span><span>AVORA BEAUTY</span><span>TECHNO KING</span><span>GADEMA</span><span>CASA HEFZIBÁ</span><span>MONTE HOREB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Por qué GICADI</p>
+        <h2>Tres razones por las que las marcas se quedan con nosotros</h2>
+      </div>
+      <div class="benefits">
+        <div class="benefit">
+          <p class="num">— Diseño</p>
+          <h3>Piezas que comunican al instante</h3>
+          <p>Diseñamos material gráfico y publicitario con un sistema visual coherente, no flyers sueltos sin dirección.</p>
+        </div>
+        <div class="benefit">
+          <p class="num">— Estrategia</p>
+          <h3>Contenido pensado para convertir</h3>
+          <p>Social media strategy y publicidad creativa con un objetivo claro: que tu audiencia actúe, no solo que mire.</p>
+        </div>
+        <div class="benefit">
+          <p class="num">— Ejecución</p>
+          <h3>Eventos sin fricción</h3>
+          <p>De la idea a la apertura: planificación, producción y cobertura visual de tu evento de principio a fin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Lo que hacemos</p>
+        <h2>Servicios diseñados para tu marca y tu evento</h2>
+        <p>Seis frentes de trabajo que normalmente verías repartidos en tres agencias distintas — aquí los tienes en un solo equipo.</p>
+      </div>
+      <div class="svc-grid">
+        {services.map((s) => (
+          <a class="svc-card" href="/servicios">
+            <div class="svc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#A685FA" stroke-width="1.7" set:html={s.icon}></svg>
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="tag">{s.tag} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contenido</p>
+        <h2>Míralo en acción</h2>
+        <p>Reels con edición profesional en CapCut PRO — cobertura, detrás de cámara y piezas en movimiento.</p>
+      </div>
+      <InstagramReels reels={reels} />
+      <div class="hero-ctas" style="justify-content:center;margin-top:32px;">
+        <a href="https://www.instagram.com/gicadicreative/" target="_blank" rel="noopener" class="btn btn-ghost">Ver más en Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Lo que dicen</p>
+        <h2>Resultados que hablan por nosotros</h2>
+      </div>
+      <div class="testi-grid">
+        {testimonials.map((t) => (
+          <div class="testi">
+            <p class="quote">"{t.quote}"</p>
+            <div class="who"><div class="avatar">{t.avatar}</div><div><p class="name">{t.name}</p><p class="role">{t.role}</p></div></div>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:18px;font-size:13px;color:var(--ink-faint);">* Reemplaza estos testimonios de ejemplo por citas reales de tus clientes antes de publicar.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap about-preview">
+      <Image src={founderAbout} alt="Fundadora de GICADI Creative dictando un taller de comunicación, micrófono en mano" loading="lazy" width={700} />
+      <div>
+        <p class="eyebrow">Sobre GICADI</p>
+        <h2>Un estudio creativo nacido en el Zulia, pensando en grande</h2>
+        <p>GICADI Creative nace en Machiques de Perijá con una idea simple: una marca o un evento no necesitan diez proveedores distintos, necesitan un equipo que entienda diseño, estrategia y producción al mismo tiempo.</p>
+        <div class="hero-ctas">
+          <a href="/acerca-de" class="btn btn-ghost">Conoce nuestra historia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <p class="eyebrow" style="justify-content:center;">¿Hablamos de tu proyecto?</p>
+        <h2>Tu marca o tu próximo evento merecen verse así de bien</h2>
+        <p>Cuéntanos qué necesitas y te respondemos por WhatsApp en menos de 24 horas.</p>
+        <div class="hero-ctas">
+          <a href="/contacto" class="btn btn-primary">Agenda una asesoría</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
